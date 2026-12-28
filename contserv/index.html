@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContServ</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<header class="top">
+  <div><h1>ContServ</h1><p class="k tag-line">Controle de comprovantes e serviços</p><p class="sub" id="st">Carregando…</p></div>
+  <div class="btns">
+    <button class="btn p" id="add">+ Comprovante</button>
+    <button class="btn" id="mng">Pagadores e grupos</button>
+    <button class="btn" id="csv">Exportar CSV</button>
+    <button class="btn" id="bak">Backup</button>
+    <label class="btn">Restaurar<input type="file" id="imp" accept=".json" hidden></label>
+  </div>
+</header>
+
+<section class="card panel" id="form">
+  <h2 id="ft">Novo comprovante</h2>
+  <div class="fg">
+    <label>Grupo<select id="f_g"></select></label>
+    <label>Pagador<select id="f_p"></select></label>
+    <label>Data<input type="date" id="f_d"></label>
+    <label>Valor do comprovante (R$)<input type="number" id="f_v" step="0.01" min="0"></label>
+    <label>Parte de serviço (R$)<input type="number" id="f_s" step="0.01" min="0"></label>
+    <label>Parte de material (R$)<input type="number" id="f_m" step="0.01" min="0"></label>
+    <label class="w2">Descrição<input type="text" id="f_t"></label>
+    <label class="w2">Observação<input type="text" id="f_n"></label>
+  </div>
+  <p class="k"><button class="btn" id="allS" type="button">Tudo serviço</button> <button class="btn" id="allM" type="button">Tudo material</button> <span id="f_c"></span></p>
+  <label class="chk"><input type="checkbox" id="f_rep"> Comprovante repetido (não entra nos totais)</label>
+  <p class="err" id="msg"></p>
+  <button class="btn p" id="save">Salvar</button> <button class="btn" id="cancel">Cancelar</button>
+</section>
+
+<section class="card panel" id="manage">
+  <div class="two">
+    <div><h2>Pagadores</h2>
+      <div class="add"><input type="text" id="np" placeholder="Nome do pagador"><button class="btn p" data-a="addP">Adicionar</button></div>
+      <ul class="ml" id="lp"></ul></div>
+    <div><h2>Grupos</h2>
+      <div class="add"><input type="text" id="ng" placeholder="Nome do grupo"><input type="color" id="nc"><button class="btn p" data-a="addG">Adicionar</button></div>
+      <ul class="ml" id="lg"></ul></div>
+  </div>
+  <p class="err" id="mmsg"></p>
+  <button class="btn d" data-a="reset">Apagar todos os dados</button>
+</section>
+
+<div class="grid" id="kpis"></div>
+<div class="two">
+  <div class="card"><h2>Total por grupo</h2><div id="c_g"></div></div>
+  <div class="card"><h2>Serviço x material</h2><div id="c_t"></div></div>
+</div>
+<div class="two">
+  <div class="card"><h2>Quem pagou</h2><div id="c_p"></div></div>
+  <div class="card"><h2>Por mês</h2><div id="c_m"></div></div>
+</div>
+
+<div class="card"><h2>Por grupo</h2>
+  <div class="scroll"><table><thead><tr><th>Grupo</th><th class="r">Qtde</th><th class="r">Total</th><th class="r">Serviço</th><th class="r">Material</th><th class="r">A classificar</th></tr></thead><tbody id="gt"></tbody></table></div>
+</div>
+
+<div class="card"><h2>Detalhamento</h2>
+  <div class="chips" id="chips"></div>
+  <label class="fp">Pagador <select id="fp"></select></label>
+  <div class="scroll"><table><thead><tr><th>Data</th><th>Descrição</th><th>Pagador</th><th class="r">Valor</th><th class="r">Serviço</th><th class="r">Material</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
+</main>
+<script src="js/store.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
